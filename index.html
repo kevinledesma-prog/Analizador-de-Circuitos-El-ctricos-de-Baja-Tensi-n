@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mockup: Analizador de Circuitos Eléctricos BT (NTC 2050 / NEC)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-main: #f8fafc;
+      --card-bg: #ffffff;
+      --border-color: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --success: #10b981;
+      --success-light: #ecfdf5;
+      --danger: #ef4444;
+      --danger-light: #fef2f2;
+      --warning: #f59e0b;
+      --warning-light: #fffbeb;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.5;
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    /* HEADER */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .header-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-md);
+      font-size: 22px;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+    }
+
+    .header-title h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .header-title p {
+      font-size: 0.825rem;
+      color: var(--text-secondary);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: white;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    /* HIPÓTESIS ACCORDION/BANNER */
+    .hypothesis-banner {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .hypothesis-banner .icon {
+      font-size: 1.25rem;
+      color: var(--primary);
+      margin-top: 1px;
+    }
+
+    .hypothesis-content {
+      flex: 1;
+    }
+
+    .hypothesis-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hypothesis-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .hypo-tag {
+      font-size: 0.75rem;
+      background: white;
+      border: 1px solid #e2e8f0;
+      padding: 3px 8px;
+      border-radius: 9999px;
+      color: var(--text-secondary);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* MAIN GRID */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 992px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* CARDS */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-title span.badge-num {
+      background: var(--primary-light);
+      color: var(--primary);
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      margin-right: 6px;
+    }
+
+    /* FORM INPUTS */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-wrapper input, .input-wrapper select {
+      width: 100%;
+      padding: 9px 40px 9px 12px;
+      font-size: 0.9rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500;
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      background: white;
+      transition: all 0.15s ease;
+    }
+
+    .input-wrapper select {
+      padding-right: 28px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+    }
+
+    .input-wrapper input:focus, .input-wrapper select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .input-unit {
+      position: absolute;
+      right: 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      pointer-events: none;
+    }
+
+    .calculated-highlight {
+      background: #f1f5f9;
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+    }
+
+    .calculated-highlight .label {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .calculated-highlight .val {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    /* SELECTOR DE CONDUCTORES */
+    .selector-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .selector-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: white;
+      background: #475569;
+      width: 26px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .tag-a { background: #3b82f6; }
+    .tag-b { background: #8b5cf6; }
+    .tag-c { background: #06b6d4; }
+
+    /* SCHEMATIC CIRCUIT (SVG) */
+    .schematic-box {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .schematic-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .schematic-header h3 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .schematic-badge {
+      font-size: 0.75rem;
+      font-family: 'JetBrains Mono', monospace;
+      background: #f1f5f9;
+      color: #334155;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .circuit-svg-container {
+      width: 100%;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* COMPARISON CARDS */
+    .comparison-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .comparison-cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .conductor-card {
+      background: white;
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      position: relative;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .conductor-card.status-pass {
+      border-color: #86efac;
+      background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 50px);
+    }
+
+    .conductor-card.status-fail {
+      border-color: #fca5a5;
+      background: linear-gradient(180deg, #fef2f2 0%, #ffffff 50px);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+
+    .option-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 4px;
+      color: white;
+    }
+
+    .conductor-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 4px;
+    }
+
+    .conductor-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 9999px;
+    }
+
+    .badge-pass {
+      background: var(--success-light);
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    .badge-fail {
+      background: var(--danger-light);
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    /* BARRA DE CAIDA */
+    .drop-bar-wrapper {
+      margin: 10px 0 14px 0;
+    }
+
+    .drop-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      margin-bottom: 4px;
+      color: var(--text-secondary);
+    }
+
+    .drop-bar-label .percent-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+    }
+
+    .bar-track {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 4px;
+      position: relative;
+      overflow: visible;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.3s ease;
+    }
+
+    .bar-fill-pass { background: var(--success); }
+    .bar-fill-fail { background: var(--danger); }
+
+    .limit-marker {
+      position: absolute;
+      top: -3px;
+      bottom: -3px;
+      width: 2px;
+      background: #0f172a;
+      z-index: 2;
+    }
+
+    .limit-marker::after {
+      content: 'Límite';
+      position: absolute;
+      bottom: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* METRIC ROWS */
+    .metrics-list {
+      border-top: 1px solid #f1f5f9;
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: 1;
+    }
+
+    .metric-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+    }
+
+    .metric-name {
+      color: var(--text-secondary);
+    }
+
+    .metric-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* TABLA RESUMEN COMPARATIVA */
+    .summary-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+    }
+
+    table.summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.825rem;
+      text-align: left;
+    }
+
+    table.summary-table th {
+      background: #f8fafc;
+      padding: 10px 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border-color);
+      white-space: nowrap;
+    }
+
+    table.summary-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #f1f5f9;
+      font-family: 'JetBrains Mono', monospace;
+      white-space: nowrap;
+    }
+
+    table.summary-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.summary-table tr:hover {
+      background: #f8fafc;
+    }
+
+    /* FOOTER */
+    footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 0.775rem;
+      color: var(--text-muted);
+      padding: 16px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    /* MODAL DE CATÁLOGO */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(2px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: white;
+      border-radius: var(--radius-lg);
+      width: 95%;
+      max-width: 780px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+      box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+      position: relative;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .modal-body {
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.25rem;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+    .close-btn:hover { color: var(--text-primary); }
+
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-title">
+      <div class="logo-icon">⚡</div>
+      <div>
+        <h1>Analizador de Circuitos de Baja Tensión</h1>
+        <p>Dimensionamiento con Tabla 310.15(B)(16) y Tabla 8 (NTC 2050 / NEC) hasta calibre 1/0</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn" onclick="openModal()">
+        <span>📖</span> Ver Tabla Integrada (NTC 2050)
+      </button>
+      <button class="btn btn-primary" onclick="resetDefaults()">
+        <span>↺</span> Restaurar Valores
+      </button>
+    </div>
+  </header>
+
+  <!-- BANNER DE HIPÓTESIS DEL MODELO -->
+  <div class="hypothesis-banner">
+    <div class="icon">ℹ️</div>
+    <div class="hypothesis-content">
+      <div class="hypothesis-title">
+        <span>Hipótesis del Modelo Simplificado Declaradas:</span>
+      </div>
+      <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 2px;">
+        Este análisis utiliza aproximaciones de ingeniería basadas en las tablas de la NTC 2050:
+      </p>
+      <div class="hypothesis-tags">
+        <span class="hypo-tag">1. Monofásico 2 hilos (Ida y Retorno: 2·L)</span>
+        <span class="hypo-tag">2. Carga puramente resistiva (cos φ = 1.0)</span>
+        <span class="hypo-tag">3. Cobre 75°C (Tipos THW/THWN) · Tabla 310.15(B)(16)</span>
+        <span class="hypo-tag">4. Resistencia CC a 75°C Cobre no recubierto · Tabla 8</span>
+        <span class="hypo-tag">5. Reactancia inductiva despreciable (XL ≈ 0)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN TWO-COLUMN WORKSPACE -->
+  <div class="main-grid">
+
+    <!-- COLUMNA IZQUIERDA: CONTROLES Y ENTRADAS -->
+    <div class="sidebar-inputs">
+
+      <!-- PARÁMETROS DEL CIRCUITO -->
+      <div class="card">
+        <div class="card-title">
+          <div><span class="badge-num">1</span> Parámetros del Circuito</div>
+        </div>
+
+        <div class="form-group">
+          <label for="voltage">
+            <span>Tensión de Alimentación (V)</span>
+            <span style="font-size: 0.75rem; color: var(--text-muted);">Nominal</span>
+          </label>
+          <div class="input-wrapper">
+            <input type="number" id="voltage" value="220" min="12" max="1000" step="1" oninput="recalculate()">
+            <span class="input-unit">V</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="power">
+            <span>Potencia de la Carga (P)</span>
+            <span style="font-size: 0.75rem; color: var(--text-muted);">Activa</span>
+          </label>
+          <div class="input-wrapper">
+            <input type="number" id="power" value="4400" min="50" max="50000" step="50" oninput="recalculate()">
+            <span class="input-unit">W</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="length">
+            <span>Longitud de Línea (L)</span>
+            <span style="font-size: 0.75rem; color: var(--text-muted);">Distancia a carga</span>
+          </label>
+          <div class="input-wrapper">
+            <input type="number" id="length" value="40" min="1" max="500" step="1" oninput="recalculate()">
+            <span class="input-unit">m</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="maxDrop">
+            <span>Límite Máximo de Caída (ΔV máx)</span>
+            <span style="font-size: 0.75rem; color: var(--text-muted);">Criterio usuario</span>
+          </label>
+          <div class="input-wrapper">
+            <input type="number" id="maxDrop" value="3.0" min="0.5" max="10.0" step="0.1" oninput="recalculate()">
+            <span class="input-unit">%</span>
+          </div>
+        </div>
+
+        <!-- CORRIENTE CALCULADA EN VIVO -->
+        <div class="calculated-highlight">
+          <div>
+            <div class="label">Corriente de Operación (I = P/V)</div>
+            <div style="font-size: 0.7rem; color: var(--text-muted);">Circulante por el circuito</div>
+          </div>
+          <div class="val" id="currentVal">20.00 A</div>
+        </div>
+
+      </div>
+
+      <!-- SELECCIÓN DE LAS 3 ALTERNATIVAS -->
+      <div class="card">
+        <div class="card-title">
+          <div><span class="badge-num">2</span> Selección de 3 Alternativas</div>
+          <span style="font-size: 0.75rem; color: var(--text-muted);">Hasta calibre 1/0</span>
+        </div>
+
+        <div class="selector-item">
+          <span class="selector-tag tag-a">A</span>
+          <div class="input-wrapper" style="flex:1;">
+            <select id="selCond1" onchange="recalculate()">
+              <!-- Opciones generadas dinámicamente -->
+            </select>
+          </div>
+        </div>
+
+        <div class="selector-item">
+          <span class="selector-tag tag-b">B</span>
+          <div class="input-wrapper" style="flex:1;">
+            <select id="selCond2" onchange="recalculate()">
+              <!-- Opciones generadas dinámicamente -->
+            </select>
+          </div>
+        </div>
+
+        <div class="selector-item">
+          <span class="selector-tag tag-c">C</span>
+          <div class="input-wrapper" style="flex:1;">
+            <select id="selCond3" onchange="recalculate()">
+              <!-- Opciones generadas dinámicamente -->
+            </select>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- COLUMNA DERECHA: ESQUEMA Y COMPARADOR -->
+    <div class="main-content">
+
+      <!-- ESQUEMA SIMPLIFICADO DEL CIRCUITO -->
+      <div class="schematic-box">
+        <div class="schematic-header">
+          <h3>Esquema Eléctrico Simplificado</h3>
+          <span class="schematic-badge" id="schematicBadge">Modelo Bifilar: 2 × 40 m = 80 m de conductor</span>
+        </div>
+
+        <div class="circuit-svg-container">
+          <svg viewBox="0 0 680 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+              </marker>
+            </defs>
+
+            <!-- Linea Superior (Conductor Ida) -->
+            <path d="M 100 35 L 240 35" stroke="#334155" stroke-width="2.5" fill="none" />
+            <!-- Resistor Simbólico de Ida -->
+            <path d="M 240 35 L 250 23 L 265 47 L 280 23 L 295 47 L 310 23 L 320 35" stroke="#2563eb" stroke-width="2.5" fill="none" />
+            <path d="M 320 35 L 560 35" stroke="#334155" stroke-width="2.5" fill="none" />
+
+            <!-- Flecha de Corriente -->
+            <line x1="160" y1="20" x2="200" y2="20" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow)" />
+            <text x="180" y="15" font-size="11" font-family="'JetBrains Mono'" fill="#2563eb" text-anchor="middle" font-weight="600" id="svgCurrent">I = 20.0 A</text>
+
+            <!-- Línea Retorno (Conductor Retorno) -->
+            <path d="M 560 95 L 320 95" stroke="#334155" stroke-width="2.5" fill="none" />
+            <!-- Resistor Simbólico de Retorno -->
+            <path d="M 320 95 L 310 83 L 295 107 L 280 83 L 265 107 L 250 83 L 240 95" stroke="#2563eb" stroke-width="2.5" fill="none" />
+            <path d="M 240 95 L 100 95" stroke="#334155" stroke-width="2.5" fill="none" />
+
+            <!-- Fuente AC (Circulo a la izquierda) -->
+            <circle cx="100" cy="65" r="30" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5" />
+            <path d="M 90 65 Q 95 53 100 65 T 110 65" stroke="#0f172a" stroke-width="2" fill="none" />
+            <text x="100" y="112" font-size="11" font-family="'Inter'" font-weight="600" fill="#0f172a" text-anchor="middle" id="svgVoltage">V = 220 V</text>
+
+            <!-- Carga (Rectangulo a la derecha) -->
+            <rect x="540" y="25" width="45" height="80" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" />
+            <text x="562" y="70" font-size="12" font-family="'Inter'" font-weight="700" fill="#2563eb" text-anchor="middle">CARGA</text>
+            <text x="562" y="115" font-size="11" font-family="'Inter'" font-weight="600" fill="#475569" text-anchor="middle" id="svgPower">P = 4400 W</text>
+
+            <!-- Etiquetas de Resistencia -->
+            <text x="280" y="15" font-size="10" font-family="'Inter'" fill="#475569" text-anchor="middle">R_conductor (Ida)</text>
+            <text x="280" y="115" font-size="10" font-family="'Inter'" fill="#475569" text-anchor="middle">R_conductor (Retorno)</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- COMPARADOR DE 3 ALTERNATIVAS (TARJETAS) -->
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="card-title">
+          <div><span class="badge-num">3</span> Evaluación y Comparativa de Alternativas</div>
+          <span style="font-size: 0.8rem; font-weight: 500; color: var(--text-secondary);" id="limitIndicator">
+            Criterio Límite: ≤ 3.00%
+          </span>
+        </div>
+
+        <div class="comparison-cards-grid" id="cardsGrid">
+          <!-- Card 1 -->
+          <div class="conductor-card" id="cardA">
+            <div class="card-top">
+              <div>
+                <span class="option-pill tag-a">Opción A</span>
+                <div class="conductor-name" id="nameA">12 AWG</div>
+                <div class="conductor-sub" id="subA">3.30 mm² · 25 A</div>
+              </div>
+              <div class="status-badge" id="badgeA">Calculando...</div>
+            </div>
+
+            <div class="drop-bar-wrapper">
+              <div class="drop-bar-label">
+                <span>Caída de Tensión</span>
+                <span class="percent-val" id="percentA">0.0%</span>
+              </div>
+              <div class="bar-track">
+                <div class="limit-marker" id="markerA" style="left: 60%;"></div>
+                <div class="bar-fill" id="barFillA" style="width: 50%;"></div>
+              </div>
+            </div>
+
+            <div class="metrics-list">
+              <div class="metric-item">
+                <span class="metric-name">Ampacidad Cu 75°C:</span>
+                <span class="metric-val" id="ampacityA">25 A</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-name">Resistencia bucle:</span>
+                <span class="metric-val" id="resA">0.00 Ω</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-name">Caída absoluta:</span>
+                <span class="metric-val" id="voltDropA">0.0 V</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-name">Pérdidas resistivas:</span>
+                <span class="metric-val" id="lossA">0 W</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-name">Tensión en carga:</span>
+                <span class="metric-val" id="vLoadA">0.0 V</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="conductor-card" id="cardB">
+            <div class="card-top">
+              <div>
+                <span class="option-pill tag-b">Opción B</span>
+                <div class="conductor-name" id="nameB">10 AWG</div>
+                <div class="conductor-sub" id="subB">5.25 mm² · 35 A</div>
+              </div>
+              <div class="status-badge" id="badgeB">Calculando...</div>
+            </div>
+
+            <div class="drop-bar-wrapper">
+              <div class="drop-bar-label">
+                <span>Caída de Tensión</span>
+                <span class="percent-val" id="percentB">0.0%</span>
+              </div>
+              <div class="bar-track">
+                <div class="limit-marker" id="markerB" style="left: 60%;"></div>
+                <div class="bar-fill" id="barFillB" style="width: 30%;"></div>
+              </div>
+            </div>
+
+            <div class="metrics-list">
+              <div class="metric-item">
+                <span class="metric-name">Ampacidad Cu 75°C:</span>
+                <span class="metric-val" id="ampacityB">35 A</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-name">Resistencia bucle:</span>
+                <span class="metric-val" id="resB">0.00 Ω</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-name">Caída absoluta:</span>
+                <span class="metric-val" id="voltDropB">0.0 V</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-name">Pérdidas resistivas:</span>
+                <span class="metric-val" id="lossB">0 W</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-name">Tensión en carga:</span>
+                <span class="metric-val" id="vLoadB">0.0 V</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="conductor-card" id="cardC">
+            <div class="card-top">
+              <div>
+                <span class="option-pill tag-c">Opción C</span>
+                <div class="conductor-name" id="nameC">8 AWG</div>
+                <div class="conductor-sub" id="subC">8.36 mm² · 50 A</div>
+              </div>
+              <div class="status-badge" id="badgeC">Calculando...</div>
+            </div>
+
+            <div class="drop-bar-wrapper">
+              <div class="drop-bar-label">
+                <span>Caída de Tensión</span>
+                <span class="percent-val" id="percentC">0.0%</span>
+              </div>
+              <div class="bar-track">
+                <div class="limit-marker" id="markerC" style="left: 60%;"></div>
+                <div class="bar-fill" id="barFillC" style="width: 20%;"></div>
+              </div>
+            </div>
+
+            <div class="metrics-list">
+              <div class="metric-item">
+                <span class="metric-name">Ampacidad Cu 75°C:</span>
+                <span class="metric-val" id="ampacityC">50 A</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-name">Resistencia bucle:</span>
+                <span class="metric-val" id="resC">0.00 Ω</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-name">Caída absoluta:</span>
+                <span class="metric-val" id="voltDropC">0.0 V</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-name">Pérdidas resistivas:</span>
+                <span class="metric-val" id="lossC">0 W</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-name">Tensión en carga:</span>
+                <span class="metric-val" id="vLoadC">0.0 V</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- TABLA COMPARATIVA DIRECTA -->
+        <div class="summary-table-wrap">
+          <table class="summary-table">
+            <thead>
+              <tr>
+                <th>Alternativa</th>
+                <th>Calibre AWG</th>
+                <th>Sección (mm²)</th>
+                <th>Ampacidad (75°C)</th>
+                <th>R Bucle (Ω)</th>
+                <th>Caída ΔV (V)</th>
+                <th>Caída (%)</th>
+                <th>Pérdidas (W)</th>
+                <th>Dictamen</th>
+              </tr>
+            </thead>
+            <tbody id="summaryTableBody">
+              <!-- Renderizado dinámico en JS -->
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    Proyecto 4: Analizador de Circuitos Eléctricos de Baja Tensión — Datos según NTC 2050 (Tabla 310.15(B)(16) y Tabla 8).
+  </footer>
+
+</div>
+
+<!-- MODAL: TABLA DE PROPIEDADES ELÉCTRICAS (HASTA CALIBRE 1/0) -->
+<div class="modal-overlay" id="catalogModal" onclick="closeModalOnOverlay(event)">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div>
+        <h3>Tabla Integrada de Propiedades de Conductores</h3>
+        <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 2px;">
+          Fuente: NTC 2050 (Tabla 310.15(B)(16) a 75°C y Tabla 8 Resistencia CC a 75°C para Cobre)
+        </p>
+      </div>
+      <button class="close-btn" onclick="closeModal()">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="summary-table-wrap">
+        <table class="summary-table">
+          <thead>
+            <tr>
+              <th>Calibre AWG / kcmil</th>
+              <th>Sección mm²</th>
+              <th>Capacidad Cu 75°C (A)<br><span style="font-size:0.7rem; font-weight:normal;">[Tipos THW, THWN]</span></th>
+              <th>Resistencia CC 75°C (Ω/km)<br><span style="font-size:0.7rem; font-weight:normal;">[Cobre No Recubierto]</span></th>
+            </tr>
+          </thead>
+          <tbody id="catalogTableBody">
+            <!-- Filas inyectadas por JS hasta 1/0 -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div style="margin-top: 16px; text-align: right;">
+      <button class="btn btn-primary" onclick="closeModal()">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // BASE DE DATOS EXACTA SEGÚN LAS IMÁGENES (TABLA 310.15(B)(16) + TABLA 8) HASTA 1/0
+  const CONDUCTOR_DATABASE = [
+    { awg: '18', mm2: 0.82, ampacity75: null, ampacityLabel: '—', resOhmKm: 26.1 },
+    { awg: '16', mm2: 1.31, ampacity75: null, ampacityLabel: '—', resOhmKm: 16.4 },
+    { awg: '14', mm2: 2.08, ampacity75: 20,   ampacityLabel: '20 A', resOhmKm: 10.3 },
+    { awg: '12', mm2: 3.30, ampacity75: 25,   ampacityLabel: '25 A', resOhmKm: 6.50 },
+    { awg: '10', mm2: 5.25, ampacity75: 35,   ampacityLabel: '35 A', resOhmKm: 4.07 },
+    { awg: '8',  mm2: 8.36, ampacity75: 50,   ampacityLabel: '50 A', resOhmKm: 2.55 },
+    { awg: '6',  mm2: 13.29, ampacity75: 65,  ampacityLabel: '65 A', resOhmKm: 1.608 },
+    { awg: '4',  mm2: 21.14, ampacity75: 85,  ampacityLabel: '85 A', resOhmKm: 1.010 },
+    { awg: '3',  mm2: 26.66, ampacity75: 100, ampacityLabel: '100 A', resOhmKm: 0.802 },
+    { awg: '2',  mm2: 33.62, ampacity75: 115, ampacityLabel: '115 A', resOhmKm: 0.634 },
+    { awg: '1',  mm2: 42.20, ampacity75: 130, ampacityLabel: '130 A', resOhmKm: 0.505 },
+    { awg: '1/0', mm2: 53.50, ampacity75: 150, ampacityLabel: '150 A', resOhmKm: 0.399 }
+  ];
+
+  // Poblar selectores y tabla modal al inicio
+  function populateSelectsAndCatalog() {
+    const selects = ['selCond1', 'selCond2', 'selCond3'];
+    const defaults = ['12', '10', '8'];
+
+    selects.forEach((selId, index) => {
+      const selectElem = document.getElementById(selId);
+      selectElem.innerHTML = '';
+      CONDUCTOR_DATABASE.forEach(item => {
+        const opt = document.createElement('option');
+        opt.value = item.awg;
+        opt.textContent = `${item.awg} AWG (${item.mm2.toFixed(2)} mm² · ${item.ampacityLabel} · ${item.resOhmKm} Ω/km)`;
+        if (item.awg === defaults[index]) {
+          opt.selected = true;
+        }
+        selectElem.appendChild(opt);
+      });
+    });
+
+    // Poblar modal
+    const catalogTbody = document.getElementById('catalogTableBody');
+    catalogTbody.innerHTML = CONDUCTOR_DATABASE.map(c => `
+      <tr>
+        <td><strong>${c.awg} AWG</strong></td>
+        <td>${c.mm2.toFixed(2)} mm²</td>
+        <td style="color: #0f172a; font-weight:600;">${c.ampacityLabel}</td>
+        <td>${c.resOhmKm} Ω/km</td>
+      </tr>
+    `).join('');
+  }
+
+  function getConductorData(awg) {
+    return CONDUCTOR_DATABASE.find(c => c.awg === awg) || CONDUCTOR_DATABASE[3];
+  }
+
+  function recalculate() {
+    const V = parseFloat(document.getElementById('voltage').value) || 220;
+    const P = parseFloat(document.getElementById('power').value) || 4400;
+    const L = parseFloat(document.getElementById('length').value) || 40;
+    const maxDrop = parseFloat(document.getElementById('maxDrop').value) || 3.0;
+
+    // Corriente (I = P / V para modelo resistivo cos phi = 1)
+    const I = P / V;
+
+    // Actualizar etiquetas en interfaz y SVG
+    document.getElementById('currentVal').textContent = I.toFixed(2) + ' A';
+    document.getElementById('svgCurrent').textContent = 'I = ' + I.toFixed(2) + ' A';
+    document.getElementById('svgVoltage').textContent = 'V = ' + V.toFixed(0) + ' V';
+    document.getElementById('svgPower').textContent = 'P = ' + P.toFixed(0) + ' W';
+    document.getElementById('schematicBadge').textContent = `Modelo Bifilar: 2 × ${L} m = ${L * 2} m totales`;
+    document.getElementById('limitIndicator').textContent = `Criterio Límite: ≤ ${maxDrop.toFixed(2)}%`;
+
+    // Recalcular las 3 alternativas
+    const options = [
+      { id: 'A', selectId: 'selCond1', tagClass: 'tag-a', name: 'Opción A' },
+      { id: 'B', selectId: 'selCond2', tagClass: 'tag-b', name: 'Opción B' },
+      { id: 'C', selectId: 'selCond3', tagClass: 'tag-c', name: 'Opción C' }
+    ];
+
+    const tableRows = [];
+
+    options.forEach(opt => {
+      const selectedAwg = document.getElementById(opt.selectId).value;
+      const cond = getConductorData(selectedAwg);
+      
+      // Resistencia total del bucle: R = (R_ohm_km / 1000) * (2 * L)
+      const R_loop = (cond.resOhmKm / 1000) * (2 * L);
+      
+      // Caída de tensión absoluta y porcentual: Delta V = I * R
+      const deltaV = I * R_loop;
+      const dropPercent = (deltaV / V) * 100;
+      
+      // Pérdidas resistivas: P_loss = I^2 * R
+      const pLoss = Math.pow(I, 2) * R_loop;
+      
+      // Tensión en la carga
+      const vLoad = Math.max(0, V - deltaV);
+
+      // Cumplimiento
+      const passesDrop = dropPercent <= maxDrop;
+      const exceedsAmpacity = cond.ampacity75 !== null && I > cond.ampacity75;
+
+      // Actualizar tarjeta
+      document.getElementById('name' + opt.id).textContent = `${cond.awg} AWG`;
+      document.getElementById('sub' + opt.id).textContent = `${cond.mm2.toFixed(2)} mm² · ${cond.resOhmKm} Ω/km`;
+      document.getElementById('ampacity' + opt.id).textContent = cond.ampacityLabel;
+      document.getElementById('res' + opt.id).textContent = R_loop.toFixed(4) + ' Ω';
+      document.getElementById('voltDrop' + opt.id).textContent = deltaV.toFixed(2) + ' V';
+      document.getElementById('percent' + opt.id).textContent = dropPercent.toFixed(2) + '%';
+      document.getElementById('loss' + opt.id).textContent = pLoss.toFixed(1) + ' W';
+      document.getElementById('vLoad' + opt.id).textContent = vLoad.toFixed(1) + ' V';
+
+      // Badge de estado
+      const badge = document.getElementById('badge' + opt.id);
+      const card = document.getElementById('card' + opt.id);
+      const barFill = document.getElementById('barFill' + opt.id);
+
+      if (passesDrop) {
+        badge.className = 'status-badge badge-pass';
+        badge.innerHTML = '✓ Cumple ΔV';
+        card.className = 'conductor-card status-pass';
+        barFill.className = 'bar-fill bar-fill-pass';
+      } else {
+        badge.className = 'status-badge badge-fail';
+        badge.innerHTML = '✕ Excede (' + (dropPercent - maxDrop).toFixed(1) + '%)';
+        card.className = 'conductor-card status-fail';
+        barFill.className = 'bar-fill bar-fill-fail';
+      }
+
+      // Alerta si además sobrepasa ampacidad
+      if (exceedsAmpacity) {
+        document.getElementById('ampacity' + opt.id).style.color = 'var(--danger)';
+        document.getElementById('ampacity' + opt.id).textContent += ' (¡I > Capacidad!)';
+      } else {
+        document.getElementById('ampacity' + opt.id).style.color = 'var(--text-primary)';
+      }
+
+      // Escalar la barra visual
+      const maxVisualScale = Math.max(maxDrop * 1.8, 6.0);
+      const barWidth = Math.min(100, (dropPercent / maxVisualScale) * 100);
+      const markerPos = Math.min(100, (maxDrop / maxVisualScale) * 100);
+
+      barFill.style.width = barWidth + '%';
+      document.getElementById('marker' + opt.id).style.left = markerPos + '%';
+
+      // Fila de la tabla resumen
+      tableRows.push(`
+        <tr>
+          <td><span class="option-pill ${opt.tagClass}">${opt.name}</span></td>
+          <td><strong>${cond.awg} AWG</strong></td>
+          <td>${cond.mm2.toFixed(2)}</td>
+          <td>${cond.ampacityLabel}</td>
+          <td>${R_loop.toFixed(4)}</td>
+          <td>${deltaV.toFixed(2)} V</td>
+          <td style="font-weight:700; color: ${passesDrop ? 'var(--success)' : 'var(--danger)'};">
+            ${dropPercent.toFixed(2)}%
+          </td>
+          <td>${pLoss.toFixed(1)} W</td>
+          <td>
+            <span class="status-badge ${passesDrop ? 'badge-pass' : 'badge-fail'}">
+              ${passesDrop ? 'Cumple ΔV' : 'Rechazado'}
+            </span>
+          </td>
+        </tr>
+      `);
+    });
+
+    document.getElementById('summaryTableBody').innerHTML = tableRows.join('');
+  }
+
+  function resetDefaults() {
+    document.getElementById('voltage').value = 220;
+    document.getElementById('power').value = 4400;
+    document.getElementById('length').value = 40;
+    document.getElementById('maxDrop').value = 3.0;
+    document.getElementById('selCond1').value = "12";
+    document.getElementById('selCond2').value = "10";
+    document.getElementById('selCond3').value = "8";
+    recalculate();
+  }
+
+  function openModal() {
+    document.getElementById('catalogModal').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('catalogModal').classList.remove('open');
+  }
+
+  function closeModalOnOverlay(e) {
+    if (e.target.id === 'catalogModal') {
+      closeModal();
+    }
+  }
+
+  // Inicializar al cargar
+  window.addEventListener('DOMContentLoaded', () => {
+    populateSelectsAndCatalog();
+    recalculate();
+  });
+</script>
+
+</body>
+</html>
