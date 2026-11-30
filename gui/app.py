@@ -36,7 +36,10 @@ class AplicacionAnalizador:
         marco_datos.pack(fill=tk.X, padx=10, pady=5)
 
         self.entrada_tension = self._crear_campo(marco_datos, "Tensión (V):", "220", 0)
-        self.entrada_potencia = self._crear_campo(marco_datos, "Potencia (W):", "4400", 1)
+        self.entrada_potencia = self._crear_campo(marco_datos, "Potencia:", "4400", 1)
+        self.combo_unidad_p = ttk.Combobox(marco_datos, values=["W", "kW"], state="readonly", width=5)
+        self.combo_unidad_p.current(0)
+        self.combo_unidad_p.grid(row=1, column=2, padx=4, pady=2, sticky="w")
         self.entrada_longitud = self._crear_campo(marco_datos, "Longitud (m):", "40", 2)
         self.entrada_limite = self._crear_campo(marco_datos, "Límite Caída (%):", "3.0", 3)
 
@@ -74,16 +77,16 @@ class AplicacionAnalizador:
         marco_res = tk.LabelFrame(self.root, text="4. Resultados Comparativos", padx=10, pady=5)
         marco_res.pack(fill=tk.BOTH, expand=True, padx=10, pady=5)
 
-        columnas = ("op", "awg", "amp", "res", "dv", "pct", "loss", "estado")
+        columnas = ("op", "awg", "corr", "amp", "res", "dv", "pct", "loss", "estado")
         self.tabla = ttk.Treeview(marco_res, columns=columnas, show="headings", height=4)
         titulos = {
-            "op": "Opción", "awg": "Calibre", "amp": "Ampacidad 75°C",
-            "res": "R Bucle (Ω)", "dv": "Caída (V)", "pct": "Caída (%)",
-            "loss": "Pérdidas (W)", "estado": "Dictamen"
+            "op": "Opción", "awg": "Calibre", "corr": "Corriente (A)",
+            "amp": "Ampacidad 75°C", "res": "R Bucle (Ω)", "dv": "Caída (V)",
+            "pct": "Caída (%)", "loss": "Pérdidas (W)", "estado": "Dictamen"
         }
         for col in columnas:
             self.tabla.heading(col, text=titulos[col])
-            self.tabla.column(col, width=100, anchor=tk.CENTER)
+            self.tabla.column(col, width=90, anchor=tk.CENTER)
         self.tabla.pack(fill=tk.BOTH, expand=True)
 
     def _crear_campo(self, padre: tk.Widget, texto: str, valor: str, fila: int) -> tk.Entry:
@@ -111,7 +114,8 @@ class AplicacionAnalizador:
         """Valida los datos, ejecuta el análisis y actualiza la pantalla."""
         try:
             v = float(self.entrada_tension.get())
-            p = float(self.entrada_potencia.get())
+            p_valor = float(self.entrada_potencia.get())
+            p = p_valor * 1000.0 if self.combo_unidad_p.get() == "kW" else p_valor
             l_m = float(self.entrada_longitud.get())
             lim = float(self.entrada_limite.get())
 
@@ -131,12 +135,14 @@ class AplicacionAnalizador:
             self.tabla.delete(fila)
 
         for r in resultados:
-            estado = "Cumple ΔV" if r.cumple_caida else "Excede ΔV"
-            if r.cumple_ampacidad is False:
-                estado += " (¡I > Cap!)"
+            if r.cumple_caida and r.cumple_ampacidad is not False:
+                estado = "Cumple"
+            else:
+                estado = "Excede"
             self.tabla.insert("", tk.END, values=(
                 r.etiqueta_opcion,
                 f"{r.conductor.awg} AWG",
+                f"{r.corriente_a:.2f} A",
                 r.conductor.etiqueta_ampacidad(),
                 f"{r.resistencia_bucle_ohm:.4f}",
                 f"{r.caida_tension_v:.2f} V",
