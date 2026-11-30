@@ -9,8 +9,6 @@ class CatalogoConductores:
 
     def __init__(self) -> None:
         self._conductores: List[Conductor] = [
-            Conductor(awg="18", seccion_mm2=0.82, ampacidad_75c=None, resistencia_ohm_km=26.1),
-            Conductor(awg="16", seccion_mm2=1.31, ampacidad_75c=None, resistencia_ohm_km=16.4),
             Conductor(awg="14", seccion_mm2=2.08, ampacidad_75c=20, resistencia_ohm_km=10.3),
             Conductor(awg="12", seccion_mm2=3.30, ampacidad_75c=25, resistencia_ohm_km=6.50),
             Conductor(awg="10", seccion_mm2=5.25, ampacidad_75c=35, resistencia_ohm_km=4.07),
